@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /maintenance.html
+
+# Optimisation pour les robots de recherche
+Sitemap: https://www.votre-domaine.com/sitemap.xml
+
+# Taux de crawl
+Crawl-delay: 10

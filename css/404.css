@@ -1,0 +1,194 @@
+:root {
+    --primary-color: #1e7ac2;       /* Bleu principal du logo */
+    --secondary-color: #0c5896;     /* Bleu foncé pour contraste */
+    --light-color: #f0f5fa;         /* Bleu très clair */
+    --accent-color: #ffad00;        /* Couleur dorée/jaune des étoiles */
+    --star-color: #ffad00;          /* Couleur des étoiles */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    max-width: 200px;
+    height: auto;
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+.content {
+    text-align: center;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(30, 122, 194, 0.8);
+    margin-bottom: 20px;
+    position: relative;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.error-message {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.error-description {
+    font-size: 18px;
+    color: var(--light-color);
+    margin-bottom: 40px;
+}
+
+.btn-home {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 173, 0, 0.3);
+    margin-top: 40px;
+}
+
+.btn-home:hover {
+    background-color: var(--white);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 173, 0, 0.4);
+}
+
+.btn-home i {
+    margin-right: 8px;
+}
+
+/* Étoiles en arrière-plan */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: var(--star-color);
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+    opacity: 0;
+}
+
+.stars .star:nth-child(1) { top: 10%; left: 10%; animation-delay: 0.1s; }
+.stars .star:nth-child(2) { top: 20%; left: 25%; animation-delay: 0.3s; }
+.stars .star:nth-child(3) { top: 30%; left: 50%; animation-delay: 0.5s; }
+.stars .star:nth-child(4) { top: 15%; left: 70%; animation-delay: 0.7s; }
+.stars .star:nth-child(5) { top: 40%; left: 85%; animation-delay: 0.9s; }
+.stars .star:nth-child(6) { top: 60%; left: 15%; animation-delay: 1.1s; }
+.stars .star:nth-child(7) { top: 75%; left: 30%; animation-delay: 1.3s; }
+.stars .star:nth-child(8) { top: 80%; left: 60%; animation-delay: 1.5s; }
+.stars .star:nth-child(9) { top: 65%; left: 75%; animation-delay: 1.7s; }
+.stars .star:nth-child(10) { top: 85%; left: 90%; animation-delay: 1.9s; }
+.stars .star:nth-child(11) { top: 5%; left: 40%; animation-delay: 2.1s; }
+.stars .star:nth-child(12) { top: 25%; left: 80%; animation-delay: 2.3s; }
+.stars .star:nth-child(13) { top: 45%; left: 5%; animation-delay: 2.5s; }
+.stars .star:nth-child(14) { top: 70%; left: 45%; animation-delay: 2.7s; }
+.stars .star:nth-child(15) { top: 90%; left: 20%; animation-delay: 2.9s; }
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes twinkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 30px 15px;
+    }
+    
+    .error-code {
+        font-size: 80px;
+    }
+    
+    .error-message {
+        font-size: 24px;
+    }
+    
+    .error-description {
+        font-size: 16px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .error-code {
+        font-size: 60px;
+    }
+    
+    .error-message {
+        font-size: 20px;
+    }
+    
+    .btn-home {
+        padding: 12px 25px;
+    }
+}
