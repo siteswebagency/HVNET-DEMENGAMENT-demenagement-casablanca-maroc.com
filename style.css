@@ -1,0 +1,167 @@
+/* Styles généraux du formulaire */
+#myForm {
+    max-width: 800px;
+    font-family: 'Arial', sans-serif;
+}
+
+#contactFormHolder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Conteneurs des inputs et labels */
+.inputAndLabelCon {
+    display: flex;
+    flex-direction: column;
+}
+
+.inputAndLabelCon label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0px;
+}
+
+.necessary {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Styles des inputs et selects */
+.inputAndLabelCon input[type="text"],
+.inputAndLabelCon input[type="tel"],
+.inputAndLabelCon select,
+.inputAndLabelCon textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.inputAndLabelCon input[type="text"]:focus,
+.inputAndLabelCon input[type="tel"]:focus,
+.inputAndLabelCon select:focus,
+.inputAndLabelCon textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* Style spécifique pour les selects */
+.inputAndLabelCon select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px;
+}
+
+/* Style pour le textarea */
+#messageTxt textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Style pour le bouton d'envoi */
+#sendMessageBtn {
+    width: 100%;
+    padding: 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+#sendMessageBtn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#sendMessageBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Style pour le reCAPTCHA */
+.g-recaptcha {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+#recaptchaError {
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    #myForm {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .inputAndLabelCon input[type="text"],
+    .inputAndLabelCon input[type="tel"],
+    .inputAndLabelCon select,
+    .inputAndLabelCon textarea {
+        font-size: 16px; /* Évite le zoom automatique sur iOS */
+    }
+
+    #sendMessageBtn {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #myForm {
+        padding: 15px;
+    }
+
+    .inputAndLabelCon label {
+        font-size: 13px;
+    }
+}
+
+/* Animation pour les champs cachés */
+#Part, #Prof, #atre {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Style pour les messages d'erreur (placeholder pour validation) */
+input:invalid,
+select:invalid,
+textarea:invalid,
+input:valid,
+select:valid,
+textarea:valid {
+    border-color: #107fff;
+}
